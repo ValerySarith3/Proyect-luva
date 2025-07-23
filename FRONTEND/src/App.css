@@ -1,0 +1,144 @@
+.login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(to right, #f8e6f3, #f0f0d1);
+  padding: 1rem;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.login-form {
+  background-color: #ffffffdd;
+  border-radius: 0.8rem;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 420px;
+  transition: transform 0.3s ease;
+}
+
+.login-form:hover {
+  transform: scale(1.02);
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  border: 1px solid #d6cbd3;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.6rem;
+  background-color: #fff8f0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  height: 45px; /* Fuerza una altura igual para todos los inputs */
+}
+
+.input-group input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.2rem 0.2rem;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.toggle-visibility {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #b083b5;
+  padding: 0;
+  margin-left: 4px;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.toggle-visibility svg {
+  width: 18px;
+  height: 18px;
+}
+
+.input-group svg {
+  color: #b083b5;
+}
+
+.toggle-visibility {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #b083b5;
+  padding-left: 4px;
+}
+
+.center-button-container {
+  display: flex;
+  justify-content: center;
+}
+
+.button {
+  background-color: #faefd5;
+  color: #000;
+  padding: 0.45rem 1rem;
+  border: none;
+  border-radius: 0.4rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.button:hover {
+  background-color: #f3e3c0;
+  transform: scale(1.03);
+}
+
+.button:disabled {
+  background-color: #e6dcc4;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #d14d72;
+  font-size: 0.8rem;
+  margin-top: -0.4rem;
+  margin-bottom: 0.6rem;
+  text-align: left;
+}
+
+.error {
+  border-color: #d14d72 !important;
+}
+
+.input-group input:focus {
+  background-color: #fef6f0;
+  transition: background-color 0.3s ease;
+}
+
+a {
+  color: #6366f1;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.row-pair {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.row-pair .input-group {
+  flex: 1;
+  min-width: 1px;
+}

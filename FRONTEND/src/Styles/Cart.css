@@ -1,0 +1,156 @@
+.cart-container {
+  background-color: #fff0f5;
+  min-height: 100vh;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.cart-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+.cart-table {
+  background-color: #fddde6;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+   border: 1px solid #e58ab9;
+}
+
+.cart-table table {
+  width: 100%;
+  border-collapse: collapse;
+
+}
+
+.cart-table th {
+     padding: 12px;
+  text-align: left;
+  background-color: #fff0f5;
+}
+.cart-table td {
+  padding: 12px;
+  text-align: left;
+}
+
+
+.product-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.product-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.qty-input {
+  width: 50px;
+  padding: 4px;
+  text-align: center;
+  border: 1px solid #e58ab9;
+  border-radius: 4px;
+}
+
+.remove-btn {
+  font-size: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.price {
+  color: #d63384;
+  font-weight: 500;
+}
+
+.cart-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+
+.cart-actions .coupon {
+  display: flex;
+  gap: 10px;
+}
+
+.cart-actions input[type="text"] {
+  padding: 10px;
+  border: 1px solid #e58ab9;
+  border-radius: 4px;
+}
+
+.apply-btn {
+  padding: 10px 16px;
+  border: 1px solid #e58ab9;
+  background-color: white;
+  color: #d63384;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.update-btn {
+  padding: 10px 16px;
+  border: 1px solid #e58ab9;
+  background-color: #fbd9e5;
+  color: #c47698;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: not-allowed;
+}
+
+.cart-summary {
+  background-color: #fddde6;
+  padding: 20px;
+  margin-top: 30px;
+  border-radius: 8px;
+  max-width: 360px;
+  margin-left: auto;
+border: 2px solid #e58ab9;
+}
+
+.cart-summary h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #e58ab9;
+  padding-bottom: 8px;
+  
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.summary-item .price.bold {
+  font-weight: bold;
+}
+
+.bold {
+  font-weight: 600;
+}
+
+.change-address {
+  background: none;
+  border: none;
+  color: #d63384;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-top: 5px;
+}

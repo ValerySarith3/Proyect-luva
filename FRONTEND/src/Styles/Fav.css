@@ -1,0 +1,68 @@
+/* src/Styles/Fav.css */
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Estilo principal */
+.container {
+  background-color: #fff0f5;
+}
+
+/* Tabla */
+table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th {
+  background-color: #ffe4ec;
+  color: #c2185b;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+td {
+  font-size: 0.95rem;
+  color: #444;
+}
+
+/* Íconos */
+.bi-heart-fill {
+  color: #f06292;
+  font-size: 1.1rem;
+}
+
+.hover\:bg-pink-50:hover {
+  background-color: #fff0f5;
+}
+
+/* Footer */
+footer h3,
+footer h4 {
+  font-weight: 600;
+}
+
+footer ul li {
+  font-size: 0.9rem;
+}
+
+footer {
+  background-color: #fff;
+  color: #6b7280;
+  border-top: 1px solid #f3d1e3;
+}
+
+footer ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+footer i {
+  transition: transform 0.2s ease;
+}
+
+footer i:hover {
+  transform: scale(1.1);
+  color: #ec407a;
+}

@@ -1,18 +1,19 @@
-// Layout.jsx
 import React from 'react';
-import Navbar from './Navbar';
-import Footer from './Footer';
 import { Outlet } from 'react-router-dom';
+import { Navbar } from './Navbar/Navbar';
+import Footer from './Footer/Footer';
+import Announcement from './Announcement/Announcement';
 
 const Layout = () => {
   return (
-    <div className="app-container">
+    <>
+      <Announcement />
       <Navbar />
-      <main className="main-content">
+      <main>
         <Outlet />
       </main>
       <Footer />
-    </div>
+    </>
   );
 };
 

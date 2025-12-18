@@ -9,6 +9,8 @@ import Register from './Pages/Register.js';
 import Layout from './Components/Layout.js';
 import reportWebVitals from './reportWebVitals';
 import Cart from './Pages/Cart.js'
+import ShopCategory from './Pages/ShopCategory.js';
+import { ShopContextProvider } from './Context/ShopContext';
 
 // Aquí van tus nuevas páginas si las tienes
 // import Favoritos from './Pages/Favoritos';
@@ -17,24 +19,27 @@ import Cart from './Pages/Cart.js'
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <Router>
-      <Routes>
+    <ShopContextProvider>
+      <Router>
+        <Routes>
 
-        {/* Rutas que comparten el navbar */}
-        <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/Fav" element={<Fav />} />
-          <Route path="/Cart" element={<Cart />} />
-        </Route>
+          {/* Rutas que comparten el navbar */}
+          <Route element={<Layout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/favorites" element={<Fav />} />
+            <Route path="/Cart" element={<Cart />} />
+            <Route path="/categoria/:category" element={<ShopCategory />} />
+          </Route>
 
-        {/* Rutas sin navbar */}
-        <Route path="/login" element={<App />} />
-        <Route path="/register" element={<Register />} />
+          {/* Rutas sin navbar */}
+          <Route path="/login" element={<App />} />
+          <Route path="/register" element={<Register />} />
 
-        {/* Redirección para rutas no encontradas */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </Router>
+          {/* Redirección para rutas no encontradas */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Router>
+    </ShopContextProvider>
   </React.StrictMode>
 );
 

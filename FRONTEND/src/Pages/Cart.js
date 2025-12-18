@@ -1,75 +1,76 @@
-import React, { useState, useEffect } from 'react';
-import "../Styles/Cart.css";
+import React, { useContext } from "react";
+import { ShopContext } from "../Context/ShopContext";
+import { Trash2 } from "lucide-react";
+import "../App.css";
 
 const Cart = () => {
-    const [productos, setProductos] = useState([]);
+  const { cartItems, products, removeFromCart, updateCartItemCount, getTotalCartAmount } = useContext(ShopContext);
+  const totalAmount = getTotalCartAmount();
+
+  if (totalAmount === 0) {
+    return (
+      <div className="cart-page" style={{ textAlign: 'center' }}>
+        <h1>Tu carrito está vacío</h1>
+      </div>
+    )
+  }
 
   return (
-    <div className="cart-container">
-      <h2 className="cart-title">Carrito</h2>
+    <div className="cart-page">
+      {/* Replaced Title with a cleaner look inside the grid? or keep it outside. Let's keep outside but cleaner */}
+      <div className="cart-grid">
 
-      <div className="cart-table">
-        <table>
-          <thead>
-            <tr>
-              <th></th>
-              <th>Producto</th>
-              <th>Precio</th>
-              <th>Cantidad</th>
-              <th>Total</th>
-            </tr>
-          </thead>
-          <tbody>
-              {productos.length === 0 ? (
-                <tr>
-                  <td colSpan="3" className="py-6 text-gray-400 italic">
-                   Tu carrito esta vacio
-                  </td>
-                </tr>
-              ) : (
-                productos.map((producto, index) => (
-                  <tr key={index} className="hover:bg-pink-50 transition duration-200">
-                    <td className="px-6 py-4 flex items-center justify-center gap-2 text-gray-700">
-                      <i className="bi bi-heart-fill text-pink-400"></i>
-                      <span>{producto.nombre}</span>
-                    </td>
-                    <td className="px-6 py-4 text-green-600 font-semibold">{producto.precio}</td>
-                    <td
-                      className={`px-6 py-4 font-semibold ${
-                        producto.estado === 'Disponible' ? 'text-green-500' : 'text-red-400'
-                      }`}
-                    >
-                      {producto.estado}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+        {/* Left Column: Items */}
+        <div className="cart-items">
+          <h2 style={{ marginBottom: '1rem', color: 'var(--secondary)' }}>Tu Bolsa de Compras ({cartItems.reduce((acc, i) => acc + i.quantity, 0)} artículos)</h2>
+
+          {products.map((product) => {
+            const cartItem = cartItems.find((item) => item.id === product.id);
+            if (cartItem && cartItem.quantity > 0) {
+              return (
+                <div key={product.id} className="cart-item">
+                  <img src={product.imagen} alt={product.nombre} />
+                  <div className="cart-details">
+                    <h3>{product.nombre}</h3>
+                    <p>{new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(product.precio)}</p>
+                  </div>
+                  <div className="cart-controls">
+                    <button className="btn-icon small" onClick={() => updateCartItemCount(cartItem.quantity - 1, product.id)}>-</button>
+                    <input
+                      value={cartItem.quantity}
+                      onChange={(e) => updateCartItemCount(Number(e.target.value), product.id)}
+                      className="count-input"
+                    />
+                    <button className="btn-icon small" onClick={() => updateCartItemCount(cartItem.quantity + 1, product.id)}>+</button>
+                  </div>
+                  <button className="btn-icon" style={{ background: '#FECACA', color: '#EF4444', border: 'none' }} onClick={() => removeFromCart(product.id)}>
+                    <Trash2 size={18} />
+                  </button>
+                </div>
+              );
+            }
+            return null;
+          })}
         </div>
 
-      <div className="cart-actions">
-        <div className="coupon">
-          <input type="text" placeholder="Código de cupón" />
-          <button className="apply-btn">Aplicar cupón</button>
-        </div>
-        <button className="update-btn" disabled>Actualizar carrito</button>
-      </div>
-
-      <div className="cart-summary">
-        <h3>Totales del carrito</h3>
-        <div className="summary-item">
-          <span>Subtotal</span>
-          <span className="price">$37.000</span>
-        </div>
-        <div className="summary-item">
-          <span>Envío</span>
-          <div>
-            <p>Tarifa Fija: <span className="price bold">$13.000</span></p>
-            <p>Enviar a <span className="bold">Antioquia</span>.</p>
-            <button className="change-address">Cambiar dirección</button>
+        {/* Right Column: Summary */}
+        <div className="cart-summary">
+          <h2>Resumen del Pedido</h2>
+          <div className="summary-row">
+            <span>Subtotal</span>
+            <span>{new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(totalAmount)}</span>
           </div>
+          <div className="summary-row">
+            <span>Envío</span>
+            <span>Gratis</span>
+          </div>
+          <div className="summary-total">
+            <span>Total</span>
+            <span>{new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(totalAmount)}</span>
+          </div>
+          <button className="btn-checkout">Checkout Seguro</button>
         </div>
+
       </div>
     </div>
   );

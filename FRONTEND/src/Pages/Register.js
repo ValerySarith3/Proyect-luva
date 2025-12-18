@@ -1,19 +1,21 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { User, Lock, Mail, Phone, Eye, EyeOff } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import '.././App.css';
+import '../App.css';
 
 const Register = () => {
   const [formData, setFormData] = useState({
-    nombre_completo: '',
-    correo_electronico: '',
-    telefono: '',
-    contrasena: '',
-    confirmPassword: '',
+    fullName: '',
+    email: '',
+    phone: '',
+    password: '',
+    confirmPassword: ''
   });
-
   const [errors, setErrors] = useState({});
+  const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -25,100 +27,132 @@ const Register = () => {
 
   const validateForm = () => {
     const newErrors = {};
-    if (!formData.nombre_completo) newErrors.nombre_completo = 'El nombre completo es requerido';
-    if (!formData.correo_electronico) {
-      newErrors.correo_electronico = 'El correo es requerido';
-    } else if (!/\S+@\S+\.\S+/.test(formData.correo_electronico)) {
-      newErrors.correo_electronico = 'Correo inválido';
+    if (!formData.fullName.trim()) newErrors.fullName = 'El nombre es requerido';
+    if (!formData.email) {
+      newErrors.email = 'El email es requerido';
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = 'Email inválido';
     }
-    if (!formData.telefono) newErrors.telefono = 'El teléfono es requerido';
-    if (!formData.contrasena) {
-      newErrors.contrasena = 'La contraseña es requerida';
-    } else if (formData.contrasena.length < 6) {
-      newErrors.contrasena = 'Debe tener al menos 6 caracteres';
+    if (!formData.phone) newErrors.phone = 'El teléfono es requerido';
+    if (!formData.password) {
+      newErrors.password = 'La contraseña es requerida';
+    } else if (formData.password.length < 6) {
+      newErrors.password = 'Mínimo 6 caracteres';
     }
-    if (formData.contrasena !== formData.confirmPassword) {
+    if (formData.password !== formData.confirmPassword) {
       newErrors.confirmPassword = 'Las contraseñas no coinciden';
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
     setIsLoading(true);
-    setTimeout(() => {
+
+    try {
+      const response = await fetch('http://127.0.0.1:8000/api/usuarios/registro/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre_completo: formData.fullName,
+          correo_electronico: formData.email,
+          telefono: formData.phone,
+          contrasena: formData.password
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        toast.success('Registro exitoso! Redirigiendo...');
+        setTimeout(() => navigate('/login'), 2000);
+      } else {
+        toast.error(data.error || 'Error al registrarse');
+      }
+    } catch (error) {
+      toast.error('Error de conexión');
+    } finally {
       setIsLoading(false);
-      toast.success('¡Registro exitoso!Por favor, inicia sesión.', );
-    }, 1500);
+    }
   };
 
   return (
-    <div className="login">
+    <div className="login"> {/* Reutilizando estilos de login para consistencia */}
       <form onSubmit={handleSubmit} className="login-form">
-        <h2 style={{ textAlign: 'center', marginBottom: '1rem' }}>Crea tu cuenta 🌸</h2>
+        <h3 style={{ textAlign: 'center', marginBottom: '1rem' }}>REGISTRO</h3>
 
         <div className="input-group">
+          <User size={20} style={{ marginRight: '8px' }} />
           <input
             type="text"
-            name="nombre_completo"
-            placeholder="Nombre completo"
-            value={formData.nombre_completo}
+            name="fullName"
+            placeholder="Nombre Completo"
+            value={formData.fullName}
             onChange={handleChange}
-            className={errors.nombre_completo ? 'error' : ''}
+            className={errors.fullName ? 'error' : ''}
           />
         </div>
-        {errors.nombre_completo && <div className="error-message">{errors.nombre_completo}</div>}
+        {errors.fullName && <div className="error-message">{errors.fullName}</div>}
 
-        <div className="row-pair">
-          <div className="input-group">
-            <input
-              type="email"
-              name="correo_electronico"
-              placeholder="Correo electrónico"
-              value={formData.correo_electronico}
-              onChange={handleChange}
-              className={errors.correo_electronico ? 'error' : ''}
-            />
-          </div>
-          <div className="input-group">
-            <input
-              type="text"
-              name="telefono"
-              placeholder="Teléfono"
-              value={formData.telefono}
-              onChange={handleChange}
-              className={errors.telefono ? 'error' : ''}
-            />
-          </div>
+        <div className="input-group">
+          <Mail size={20} style={{ marginRight: '8px' }} />
+          <input
+            type="email"
+            name="email"
+            placeholder="Correo electrónico"
+            value={formData.email}
+            onChange={handleChange}
+            className={errors.email ? 'error' : ''}
+          />
         </div>
-        {errors.correo_electronico && <div className="error-message">{errors.correo_electronico}</div>}
-        {errors.telefono && <div className="error-message">{errors.telefono}</div>}
+        {errors.email && <div className="error-message">{errors.email}</div>}
 
-        <div className="row-pair">
-          <div className="input-group">
-            <input
-              type="password"
-              name="contrasena"
-              placeholder="Contraseña"
-              value={formData.contrasena}
-              onChange={handleChange}
-              className={errors.contrasena ? 'error' : ''}
-            />
-          </div>
-          <div className="input-group">
-            <input
-              type="password"
-              name="confirmPassword"
-              placeholder="Confirmar contraseña"
-              value={formData.confirmPassword}
-              onChange={handleChange}
-              className={errors.confirmPassword ? 'error' : ''}
-            />
-          </div>
+        <div className="input-group">
+          <Phone size={20} style={{ marginRight: '8px' }} />
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Teléfono"
+            value={formData.phone}
+            onChange={handleChange}
+            className={errors.phone ? 'error' : ''}
+          />
         </div>
-        {errors.contrasena && <div className="error-message">{errors.contrasena}</div>}
+        {errors.phone && <div className="error-message">{errors.phone}</div>}
+
+        <div className="input-group">
+          <Lock size={20} style={{ marginRight: '8px' }} />
+          <input
+            type={showPassword ? 'text' : 'password'}
+            name="password"
+            placeholder="Contraseña"
+            value={formData.password}
+            onChange={handleChange}
+            className={errors.password ? 'error' : ''}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="toggle-visibility"
+          >
+            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+          </button>
+        </div>
+        {errors.password && <div className="error-message">{errors.password}</div>}
+
+        <div className="input-group">
+          <Lock size={20} style={{ marginRight: '8px' }} />
+          <input
+            type="password"
+            name="confirmPassword"
+            placeholder="Confirmar Contraseña"
+            value={formData.confirmPassword}
+            onChange={handleChange}
+            className={errors.confirmPassword ? 'error' : ''}
+          />
+        </div>
         {errors.confirmPassword && <div className="error-message">{errors.confirmPassword}</div>}
 
         <div className="center-button-container">
@@ -130,7 +164,7 @@ const Register = () => {
         <p style={{ marginTop: '1rem', textAlign: 'center' }}>
           ¿Ya tienes cuenta?{' '}
           <Link to="/login" style={{ color: '#6366f1', fontWeight: 'bold' }}>
-            Inicia sesión aquí
+            Inicia sesión
           </Link>
         </p>
       </form>

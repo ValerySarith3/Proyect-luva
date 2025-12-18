@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, Lock, Eye, EyeOff, Mail } from 'lucide-react';
+import { Lock, Eye, EyeOff, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -34,37 +34,37 @@ const App = () => {
   };
 
   const handleSubmit = async (event) => {
-  event.preventDefault();
-  if (!validateForm()) return;
-  setIsLoading(true);
+    event.preventDefault();
+    if (!validateForm()) return;
+    setIsLoading(true);
 
-  try {
-    const response = await fetch('http://127.0.0.1:8000/api/usuarios/login/', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        correo_electronico: formData.email,
-        contrasena: formData.password
-      }),
-    });
+    try {
+      const response = await fetch('http://127.0.0.1:8000/api/usuarios/login/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          correo_electronico: formData.email,
+          contrasena: formData.password
+        }),
+      });
 
-    const data = await response.json();
+      const data = await response.json();
 
-    if (response.ok) {
-      toast.success("Inicio de sesión exitoso");
-      navigate('/Dashboard'); // <-- redirección aquí
-    } else {
-      toast.error(data.error || "Error al iniciar sesión");
+      if (response.ok) {
+        toast.success("Inicio de sesión exitoso");
+        navigate('/Dashboard'); // <-- redirección aquí
+      } else {
+        toast.error(data.error || "Error al iniciar sesión");
+      }
+    } catch (error) {
+      toast.error("Error de red");
+      console.error("Error:", error);
+    } finally {
+      setIsLoading(false);
     }
-  } catch (error) {
-    toast.error("Error de red");
-    console.error("Error:", error);
-  } finally {
-    setIsLoading(false);
-  }
-};
+  };
 
   return (
     <div className="login">

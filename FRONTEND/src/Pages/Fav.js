@@ -1,53 +1,53 @@
-import React, { useState, useEffect } from 'react';
-import '.././Styles/Fav.css'
-import '../Components/Footer'
-const Fav = () => {
-  const [productos, setProductos] = useState([]);
+import React, { useContext } from "react";
+import { ShopContext } from "../Context/ShopContext";
+import { Heart } from "lucide-react";
+import "../App.css";
 
+const Favorites = () => {
+  const { favorites, products, addToCart, toggleFavorite } = useContext(ShopContext);
 
+  const favoriteProducts = products.filter(p => favorites.includes(p.id));
+
+  if (favoriteProducts.length === 0) {
+    return (
+      <div className="cart-page" style={{ textAlign: 'center' }}>
+        <h1>No tienes favoritos aún</h1>
+      </div>
+    )
+  }
 
   return (
-    <div className="min-h-screen flex flex-col bg-pink-50 font-sans">
-      <main className="flex-grow container mx-auto px-4 py-10">
-        <h2 className="text-4xl font-extrabold mb-8 text-pink-500 flex items-center gap-3">
-         Mi lista de favoritos
-        </h2>
-        <div className="bg-white rounded-xl shadow-lg overflow-x-auto border border-pink-100">
-          <table className="min-w-full text-center border-collapse">
-            <thead className="bg-pink-100 text-pink-700">
-            </thead>
-            <tbody>
-              {productos.length === 0 ? (
-                <tr>
-                  <td colSpan="3" className="py-6 text-gray-400 italic">
-                    No se han añadido productos a la lista de deseos 🌸
-                  </td>
-                </tr>
-              ) : (
-                productos.map((producto, index) => (
-                  <tr key={index} className="hover:bg-pink-50 transition duration-200">
-                    <td className="px-6 py-4 flex items-center justify-center gap-2 text-gray-700">
-                      <i className="bi bi-heart-fill text-pink-400"></i>
-                      <span>{producto.nombre}</span>
-                    </td>
-                    <td className="px-6 py-4 text-green-600 font-semibold">{producto.precio}</td>
-                    <td
-                      className={`px-6 py-4 font-semibold ${
-                        producto.estado === 'Disponible' ? 'text-green-500' : 'text-red-400'
-                      }`}
+    <div>
+      <div className="products-container">
+        <h2 className="section-title">Mis Favoritos</h2>
+        <div className="products-grid">
+          {favoriteProducts.map((product) => {
+            return (
+              <div key={product.id} className="product-card">
+                <img src={product.imagen || "https://via.placeholder.com/300"} alt={product.nombre} className="product-image" />
+                <div className="product-info">
+                  <h3 className="product-title">{product.nombre}</h3>
+                  <p className="product-price">${product.precio}</p>
+                  <div className="product-actions">
+                    <button className="btn-icon btn-add" onClick={() => addToCart(product.id)}>
+                      Agregar
+                    </button>
+                    <button
+                      className="btn-icon"
+                      onClick={() => toggleFavorite(product.id)}
+                      style={{ background: '#ef4444' }}
                     >
-                      {producto.estado}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+                      <Heart size={20} fill={"white"} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
-      </main>
-       
+      </div>
     </div>
   );
 };
 
-export default Fav;
+export default Favorites;

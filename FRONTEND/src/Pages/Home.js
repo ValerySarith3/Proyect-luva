@@ -1,131 +1,104 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
-import 'bootstrap-icons/font/bootstrap-icons.css';
-import '../Styles/Home.css'; 
-import skin from '../Assets/skin.png';
+import React, { useContext, useState, useEffect } from "react";
+import { ShopContext } from "../Context/ShopContext";
+import { Heart, ChevronLeft, ChevronRight } from "lucide-react";
+import "../App.css";
+
+import banner1 from '../Assets/banner1.png';
+import banner2 from '../Assets/banner2.png';
+
+// Imágenes para el carrusel
+const sliderImages = [
+  {
+    src: banner1,
+    title: "Elegancia Etérea",
+    subtitle: "Descubre nuestra nueva colección Rose Gold.",
+    btn: "Ver Colección"
+  },
+  {
+    src: banner2,
+    title: "Dewy Bloom Skincare",
+    subtitle: "Hidratación profunda para una piel radiante.",
+    btn: "Comprar Ahora"
+  }
+];
 
 const Home = () => {
+  const { products, addToCart, toggleFavorite, favorites } = useContext(ShopContext);
+  const [currentSlide, setCurrentSlide] = useState(0);
 
-  const [activeIndex, setActiveIndex] = useState(0);
-  
-
-  const carouselTexts = [
-    {
-      title: "Cuidado Natural para tu Piel",
-      subtitle: "Descubre nuestra línea de productos orgánicos",
-      btnText: "Explorar",
-      btnClass: "btn-pink"
-    },
-    {
-      title: "Ingredientes de Origen Natural",
-      subtitle: "Formulados para todo tipo de piel",
-      btnText: "Conoce más",
-      btnClass: "btn-mint"
-    },
-    {
-      title: "Regístrate y Obtén Beneficios",
-      subtitle: "15% de descuento en tu primera compra",
-      btnText: "Registrarse",
-      btnClass: "btn-lavender"
-    }
-  ];
-
-
+  // Carousel Logic
   useEffect(() => {
-    const carousel = document.getElementById('carouselExampleIndicators');
-    const updateIndex = () => {
-      const activeSlide = carousel.querySelector('.carousel-item.active');
-      const index = Array.from(carousel.querySelectorAll('.carousel-item')).indexOf(activeSlide);
-      setActiveIndex(index);
-    };
-    
-    carousel.addEventListener('slid.bs.carousel', updateIndex);
-    return () => {
-      carousel.removeEventListener('slid.bs.carousel', updateIndex);
-    };
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % sliderImages.length);
+    }, 6000); // 6 segundos para mejor lectura
+    return () => clearInterval(timer);
   }, []);
 
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % sliderImages.length);
+  const prevSlide = () => setCurrentSlide((prev) => (prev === 0 ? sliderImages.length - 1 : prev - 1));
+
   return (
-    <div className="min-vh-100 w-100 overflow-hidden bg-light">
-      <header className="header">
-      </header>
-
-      <div id="carouselExampleIndicators" className="carousel slide w-100" data-bs-ride="carousel">
-        <div className="carousel-indicators">
-          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" className="active" aria-current="true" aria-label="Slide 1"></button>
-          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    <div className="home-container">
+      {/* CAROUSEL SECTION */}
+      <div className="carousel">
+        <div
+          className="carousel-inner"
+          style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+        >
+          {sliderImages.map((slide, index) => (
+            <div key={index} className="carousel-slide">
+              <img src={slide.src} alt={`Slide ${index + 1}`} />
+              <div className="carousel-caption">
+                <h1>{slide.title}</h1>
+                <p>{slide.subtitle}</p>
+                <a href="#shop" className="btn-hero">{slide.btn}</a>
+              </div>
+            </div>
+          ))}
         </div>
 
-        <div className="carousel-inner">
-          {/* Slide 1 */}
-          <div className="carousel-item active">
-            <img
-              src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
-              className="carousel-img"
-              alt="Productos de skincare en tonos pastel"
-            />
-            <div className="carousel-caption d-none d-md-block">
-              <h2 className="display-5 fw-bold">{carouselTexts[0].title}</h2>
-              <p className="fs-5">{carouselTexts[0].subtitle}</p>
-              <button className={`btn ${carouselTexts[0].btnClass} rounded-pill px-4`}>
-                {carouselTexts[0].btnText}
-              </button>
-            </div>
-          </div>
-          
-          {/* Slide 2 */}
-          <div className="carousel-item">
-            <img
-              src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
-              className="carousel-img"
-              alt="Ingredientes naturales para skincare"
-            />
-            <div className="carousel-caption d-none d-md-block">
-              <h2 className="display-5 fw-bold">{carouselTexts[1].title}</h2>
-              <p className="fs-5">{carouselTexts[1].subtitle}</p>
-              <button className={`btn ${carouselTexts[1].btnClass} rounded-pill px-4`}>
-                {carouselTexts[1].btnText}
-              </button>
-            </div>
-          </div>
-          
-          {/* Slide 3 */}
-          <div className="carousel-item">
-            <img
-              src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
-              className="carousel-img"
-              alt="Maquillaje y productos de belleza"
-            />
-            <div className="carousel-caption d-none d-md-block">
-              <h2 className="display-5 fw-bold">{carouselTexts[2].title}</h2>
-              <p className="fs-5">{carouselTexts[2].subtitle}</p>
-              <button className={`btn ${carouselTexts[2].btnClass} rounded-pill px-4`}>
-                {carouselTexts[2].btnText}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <button className="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
-          <span className="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span className="visually-hidden">Anterior</span>
+        <button className="carousel-control prev" onClick={prevSlide}>
+          <ChevronLeft size={32} />
         </button>
-        <button className="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
-          <span className="carousel-control-next-icon" aria-hidden="true"></span>
-          <span className="visually-hidden">Siguiente</span>
+        <button className="carousel-control next" onClick={nextSlide}>
+          <ChevronRight size={32} />
         </button>
       </div>
 
-      <div className="p-4 text-center">
-        <Link
-          to="/dashboard"
-          className="btn btn-outline-secondary px-4 py-2 rounded-pill"
-        >
-          Ver Dashboard
-        </Link>
+      {/* PRODUCTS SECTION */}
+      <div id="shop" className="products-container">
+        <h2 className="section-title">Nuevos Lanzamientos 🌸</h2>
+        <div className="products-grid">
+          {products.map((product, index) => {
+            const isFav = favorites.includes(product.id);
+            return (
+              <div key={product.id} className="product-card fade-in-up" style={{ animationDelay: `${index * 0.1}s` }}>
+                <div className="image-container">
+                  <img src={product.imagen || "https://via.placeholder.com/300"} alt={product.nombre} className="product-image" />
+                  <button
+                    className={`btn-fav ${isFav ? 'active' : ''}`}
+                    onClick={() => toggleFavorite(product.id)}
+                  >
+                    <Heart size={20} fill={isFav ? "white" : "none"} />
+                  </button>
+                </div>
+
+                <div className="product-info">
+                  <h3 className="product-title">{product.nombre}</h3>
+                  <p className="product-description">{product.descripcion}</p>
+                  <div className="price-row">
+                    <p className="product-price">
+                      {new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(product.precio)}
+                    </p>
+                    <button className="btn-add" onClick={() => addToCart(product.id)}>
+                      Añadir al Carrito
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
